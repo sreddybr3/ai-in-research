@@ -13,12 +13,14 @@ was run and confirmed working.
 
 | Path | What it is |
 |---|---|
-| [`demo-verification/NCBS-AI-Limits-Session-v3.pptx`](demo-verification/NCBS-AI-Limits-Session-v3.pptx) | **The keynote deck** (17 slides) — current version, built from v2 with two research-evidence slides added |
-| [`demo-verification/NCBS-AI-Limits-Session-v2.pptx`](demo-verification/NCBS-AI-Limits-Session-v2.pptx) | Prior deck version, kept for reference |
+| [`demo-verification/NCBS-AI-Limits-Session-v4.pptx`](demo-verification/NCBS-AI-Limits-Session-v4.pptx) | **The keynote deck** (19 slides) — current version: v3 + verified evidence in place, a "verification in the wild" meta slide, and a sources appendix |
+| [`demo-verification/NCBS-AI-Limits-Session-v3.pptx`](demo-verification/NCBS-AI-Limits-Session-v3.pptx) | Prior deck version, kept for reference |
+| [`demo-verification/NCBS-AI-Limits-Session-v2.pptx`](demo-verification/NCBS-AI-Limits-Session-v2.pptx) | Earlier deck version, kept for reference |
 | [`demo-verification/demo-walkthrough.md`](demo-verification/demo-walkthrough.md) | Talk-day runbook: stage setup, Demo A/B/C scripts, contingency branches, pre-talk checklist, timing map |
 | [`demo-verification/VERIFIED-DEMO-GUIDE.md`](demo-verification/VERIFIED-DEMO-GUIDE.md) | Empirically verified demo outcomes (tested 2026-12-06, qwen3.5:9b) with reproduction commands |
 | [`demo-verification/demo*_output.txt`](demo-verification/) | Verbatim model outputs captured during demo runs |
 | [`demo-verification/build_v3.py`](demo-verification/build_v3.py) | Regenerates the v3 deck from `v2-fixed.pptx` (`python build_v3.py`; needs `python-pptx`) |
+| [`demo-verification/build_v4.py`](demo-verification/build_v4.py) | Regenerates the v4 deck from v3 (`python build_v4.py`; needs `python-pptx`) |
 | [`deep-research.md`](deep-research.md) | Consolidated research — every slide claim traced to a primary source, secondary sources flagged |
 | [`research/`](research/) | Research working notes: Part A (institutional + benchmark evidence), Part B (failure modes, verified APIs, policy quotes) |
 | [`ncbs-skills/`](ncbs-skills/) | **`research-guard`** — three installable agent skills that make an AI assistant verify instead of assume |
@@ -71,8 +73,16 @@ pip install python-pptx
 python demo-verification/build_v3.py   # writes NCBS-AI-Limits-Session-v3.pptx in place
 ```
 
-It runs from any directory (paths resolve relative to the script) and is idempotent:
-rebuilding from the same `v2-fixed.pptx` reproduces the same slide text.
+`demo-verification/build_v4.py` then applies the v4 pass on top of v3 — the verified
+evidence additions (Section A), the two new slides (Section B: the meta slide and the
+sources appendix), and the precision/polish fixes (Section C):
+
+```bash
+python demo-verification/build_v4.py   # writes NCBS-AI-Limits-Session-v4.pptx in place
+```
+
+Both scripts run from any directory (paths resolve relative to the script) and are
+idempotent: rebuilding from the same source reproduces the same slide text.
 
 ## License & provenance
 
