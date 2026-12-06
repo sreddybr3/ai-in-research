@@ -18,6 +18,7 @@ was run and confirmed working.
 | [`demo-verification/demo-walkthrough.md`](demo-verification/demo-walkthrough.md) | Talk-day runbook: stage setup, Demo A/B/C scripts, contingency branches, pre-talk checklist, timing map |
 | [`demo-verification/VERIFIED-DEMO-GUIDE.md`](demo-verification/VERIFIED-DEMO-GUIDE.md) | Empirically verified demo outcomes (tested 2026-12-06, qwen3.5:9b) with reproduction commands |
 | [`demo-verification/demo*_output.txt`](demo-verification/) | Verbatim model outputs captured during demo runs |
+| [`demo-verification/build_v3.py`](demo-verification/build_v3.py) | Regenerates the v3 deck from `v2-fixed.pptx` (`python build_v3.py`; needs `python-pptx`) |
 | [`deep-research.md`](deep-research.md) | Consolidated research — every slide claim traced to a primary source, secondary sources flagged |
 | [`research/`](research/) | Research working notes: Part A (institutional + benchmark evidence), Part B (failure modes, verified APIs, policy quotes) |
 | [`ncbs-skills/`](ncbs-skills/) | **`research-guard`** — three installable agent skills that make an AI assistant verify instead of assume |
@@ -59,6 +60,19 @@ curl -s --max-time 10 "https://api.crossref.org/works/10.1038/nature12373"
 ```
 
 Full scripts and expected outputs: [`demo-verification/VERIFIED-DEMO-GUIDE.md`](demo-verification/VERIFIED-DEMO-GUIDE.md).
+
+## Rebuilding the deck
+
+`demo-verification/build_v3.py` regenerates the v3 deck from `v2-fixed.pptx` — all slide
+edits, including the two research-evidence slides and the review must-fixes, are code:
+
+```bash
+pip install python-pptx
+python demo-verification/build_v3.py   # writes NCBS-AI-Limits-Session-v3.pptx in place
+```
+
+It runs from any directory (paths resolve relative to the script) and is idempotent:
+rebuilding from the same `v2-fixed.pptx` reproduces the same slide text.
 
 ## License & provenance
 
