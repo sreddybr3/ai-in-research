@@ -54,7 +54,7 @@ You can also invoke one by name (`research-guard-sequences`, etc.).
 ## Maintenance
 
 Each command in `references/verified-apis.md` carries its last-smoke-tested date
-(currently 2026-12-06). If a check starts failing consistently, re-run the command, update
+(currently 2026-12-07). If a check starts failing consistently, re-run the command, update
 the quirks list, and bump the date — the file's whole claim to trust is that someone ran it.
 
 ## Provenance
